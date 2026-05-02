@@ -1,0 +1,317 @@
+{
+  "name": "kenikool-forge",
+  "displayName": "Kenikool Forge",
+  "description": "AI coding assistant extension that provides comprehensive development workflow automation through local AI integration",
+  "version": "1.0.0",
+  "publisher": "kenikool-tech-world",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "AI",
+    "Machine Learning",
+    "Programming Languages",
+    "Snippets",
+    "Other"
+  ],
+  "keywords": [
+    "ai",
+    "assistant",
+    "coding",
+    "ollama",
+    "chat",
+    "automation",
+    "development"
+  ],
+  "icon": "assets/icon.png",
+  "galleryBanner": {
+    "color": "#0ea5e9",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kenikool-tech-world/kenikool-forge"
+  },
+  "bugs": {
+    "url": "https://github.com/kenikool-tech-world/kenikool-forge/issues"
+  },
+  "homepage": "https://github.com/kenikool-tech-world/kenikool-forge#readme",
+  "license": "MIT",
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "kenikool-forge.openChat",
+        "title": "Open Chat",
+        "category": "Kenikool Forge",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "kenikool-forge.newConversation",
+        "title": "New Conversation",
+        "category": "Kenikool Forge",
+        "icon": "$(add)"
+      },
+      {
+        "command": "kenikool-forge.selectModel",
+        "title": "Select AI Model",
+        "category": "Kenikool Forge",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "kenikool-forge.showSettings",
+        "title": "Settings",
+        "category": "Kenikool Forge",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "kenikool-forge.createSpec",
+        "title": "Create New Spec",
+        "category": "Kenikool Forge",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "kenikool-forge.generateRequirements",
+        "title": "Generate Requirements",
+        "category": "Kenikool Forge",
+        "icon": "$(list-ordered)"
+      },
+      {
+        "command": "kenikool-forge.generateDesign",
+        "title": "Generate Design",
+        "category": "Kenikool Forge",
+        "icon": "$(symbol-structure)"
+      },
+      {
+        "command": "kenikool-forge.generateTasks",
+        "title": "Generate Tasks",
+        "category": "Kenikool Forge",
+        "icon": "$(checklist)"
+      },
+      {
+        "command": "kenikool-forge.listSpecs",
+        "title": "List All Specs",
+        "category": "Kenikool Forge",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "kenikool-forge.validateRequirements",
+        "title": "Validate Requirements",
+        "category": "Kenikool Forge",
+        "icon": "$(check)"
+      },
+      {
+        "command": "kenikool-forge.toggleAutopilot",
+        "title": "Toggle Autopilot Mode",
+        "category": "Kenikool Forge",
+        "icon": "$(robot)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "kenikool-forge",
+          "title": "Kenikool Forge",
+          "icon": "assets/activity-bar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "kenikool-forge": [
+        {
+          "id": "kenikool-forge.chatView",
+          "name": "Chat",
+          "type": "webview"
+        },
+        {
+          "id": "kenikool-forge.activityView",
+          "name": "Activity",
+          "type": "tree"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "kenikool-forge.newConversation",
+          "when": "view == kenikool-forge.chatView",
+          "group": "navigation"
+        },
+        {
+          "command": "kenikool-forge.selectModel",
+          "when": "view == kenikool-forge.chatView",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "kenikool-forge.openChat",
+          "when": "true"
+        },
+        {
+          "command": "kenikool-forge.newConversation",
+          "when": "true"
+        },
+        {
+          "command": "kenikool-forge.selectModel",
+          "when": "true"
+        },
+        {
+          "command": "kenikool-forge.showSettings",
+          "when": "true"
+        },
+        {
+          "command": "kenikool-forge.createSpec",
+          "when": "true"
+        },
+        {
+          "command": "kenikool-forge.generateRequirements",
+          "when": "true"
+        },
+        {
+          "command": "kenikool-forge.generateDesign",
+          "when": "true"
+        },
+        {
+          "command": "kenikool-forge.generateTasks",
+          "when": "true"
+        },
+        {
+          "command": "kenikool-forge.listSpecs",
+          "when": "true"
+        },
+        {
+          "command": "kenikool-forge.validateRequirements",
+          "when": "true"
+        },
+        {
+          "command": "kenikool-forge.toggleAutopilot",
+          "when": "true"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Kenikool Forge",
+      "properties": {
+        "kenikool-forge.ollama.endpoint": {
+          "type": "string",
+          "default": "http://localhost:11434",
+          "description": "Ollama API endpoint URL"
+        },
+        "kenikool-forge.ollama.defaultModel": {
+          "type": "string",
+          "enum": [
+            "qwen3-coder:480b-cloud",
+            "gpt-oss:20b-cloud",
+            "gpt-oss:120b-cloud"
+          ],
+          "default": "gpt-oss:120b-cloud",
+          "description": "Default AI model to use"
+        },
+        "kenikool-forge.ui.theme": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "light",
+            "dark"
+          ],
+          "default": "auto",
+          "description": "UI theme preference"
+        },
+        "kenikool-forge.ui.animations": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable UI animations"
+        },
+        "kenikool-forge.features.autopilot": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable autopilot mode for autonomous task execution"
+        },
+        "kenikool-forge.context.maxContinuations": {
+          "type": "number",
+          "default": 5,
+          "minimum": 1,
+          "maximum": 20,
+          "description": "Maximum number of automatic continuations in autopilot mode"
+        },
+        "kenikool-forge.context.workBudgetPercentage": {
+          "type": "number",
+          "default": 85,
+          "minimum": 70,
+          "maximum": 95,
+          "description": "Percentage of context window allocated for work (default: 85%)"
+        },
+        "kenikool-forge.context.summaryBudgetPercentage": {
+          "type": "number",
+          "default": 5,
+          "minimum": 3,
+          "maximum": 10,
+          "description": "Percentage of context window allocated for summary generation (default: 5%)"
+        },
+        "kenikool-forge.context.enableCheckpoints": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable automatic checkpoint creation when context limit is reached"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "npm run build:extension && npm run build:webview",
+    "build:extension": "node esbuild.extension.js --production",
+    "build:webview": "vite build",
+    "dev": "npm run dev:extension & npm run dev:webview",
+    "dev:extension": "node esbuild.extension.js --watch",
+    "dev:webview": "vite",
+    "lint": "echo 'Linting skipped for now'",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "test:run": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@tanstack/react-query-devtools": "^5.99.2",
+    "@types/node": "^20.10.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@types/vscode": "^1.74.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "@vitest/ui": "^2.1.8",
+    "esbuild": "^0.28.0",
+    "fast-check": "^3.15.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.9",
+    "vitest": "^2.1.8"
+  },
+  "dependencies": {
+    "@lancedb/lancedb": "^0.26.0",
+    "@tanstack/react-query": "^5.17.0",
+    "@types/marked": "^5.0.2",
+    "@types/react-syntax-highlighter": "^15.5.13",
+    "@types/uuid": "^10.0.0",
+    "apache-arrow": "^18.0.0",
+    "cross-spawn": "^7.0.3",
+    "dotenv": "^17.4.2",
+    "gpt-tokenizer": "^2.6.1",
+    "immer": "^11.1.4",
+    "install": "^0.13.0",
+    "lucide-react": "^0.544.0",
+    "marked": "^18.0.2",
+    "node-schedule": "^2.1.1",
+    "puppeteer": "^24.15.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-syntax-highlighter": "^16.1.1",
+    "serpapi": "^1.1.1",
+    "uuid": "^14.0.0",
+    "zustand": "^5.0.0"
+  }
+}

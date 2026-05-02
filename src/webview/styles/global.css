@@ -1,0 +1,553 @@
+/**
+ * Kenikool Forge Global Styles with TailwindCSS v4 (2026)
+ * 
+ * Uses CSS-first configuration with proper VS Code theme integration
+ */
+
+@import 'tailwindcss';
+
+/* TailwindCSS v4 CSS-First Configuration */
+@theme {
+  /* VS Code Theme Integration - Base Colors */
+  --color-vscode-bg: var(--vscode-editor-background, #1e1e1e);
+  --color-vscode-fg: var(--vscode-editor-foreground, #cccccc);
+  --color-vscode-border: var(--vscode-panel-border, #464647);
+  --color-vscode-focus: var(--vscode-focusBorder, #007acc);
+
+  /* VS Code Input Colors */
+  --color-vscode-input-bg: var(--vscode-input-background, #3c3c3c);
+  --color-vscode-input-border: var(--vscode-input-border, #464647);
+  --color-vscode-input-fg: var(--vscode-input-foreground, #cccccc);
+
+  /* VS Code Button Colors */
+  --color-vscode-button-bg: var(--vscode-button-background, #0e639c);
+  --color-vscode-button-hover: var(--vscode-button-hoverBackground, #1177bb);
+  --color-vscode-button-fg: var(--vscode-button-foreground, #ffffff);
+  --color-vscode-button-secondary-bg: var(--vscode-button-secondaryBackground, #3c3c3c);
+  --color-vscode-button-secondary-hover: var(--vscode-button-secondaryHoverBackground, #464647);
+  --color-vscode-button-secondary-fg: var(--vscode-button-secondaryForeground, #cccccc);
+
+  /* Kenikool Forge Brand Colors */
+  --color-kf-primary: #0ea5e9;
+  --color-kf-primary-hover: #0284c7;
+  --color-kf-secondary: #64748b;
+  --color-kf-accent: #f59e0b;
+  --color-kf-success: #10b981;
+  --color-kf-warning: #f59e0b;
+  --color-kf-error: #ef4444;
+
+  /* Semantic Status Colors (VS Code integrated) */
+  --color-status-success: var(--vscode-testing-iconPassed, #10b981);
+  --color-status-warning: var(--vscode-editorWarning-foreground, #f59e0b);
+  --color-status-error: var(--vscode-editorError-foreground, #ef4444);
+  --color-status-info: var(--vscode-editorInfo-foreground, #0ea5e9);
+  --color-status-loading: var(--vscode-progressBar-background, #f59e0b);
+  --color-status-offline: var(--vscode-disabledForeground, #6b7280);
+
+  /* Capability Type Colors (VS Code integrated) */
+  --color-capability-code: var(--vscode-symbolIcon-functionForeground, #0ea5e9);
+  --color-capability-reasoning: var(--vscode-symbolIcon-keywordForeground, #f59e0b);
+  --color-capability-analysis: var(--vscode-symbolIcon-classForeground, #a855f7);
+  --color-capability-debugging: var(--vscode-debugIcon-breakpointForeground, #f97316);
+
+  /* Badge Colors (VS Code integrated) */
+  --color-badge-advanced-bg: var(--vscode-badge-background, rgba(16, 185, 129, 0.2));
+  --color-badge-advanced-fg: var(--vscode-badge-foreground, #10b981);
+  --color-badge-intermediate-bg: var(--vscode-badge-background, rgba(14, 165, 233, 0.2));
+  --color-badge-intermediate-fg: var(--vscode-badge-foreground, #0ea5e9);
+  --color-badge-basic-bg: var(--vscode-badge-background, rgba(107, 114, 128, 0.2));
+  --color-badge-basic-fg: var(--vscode-badge-foreground, #6b7280);
+
+  /* Progress Bar Colors (VS Code integrated) */
+  --color-progress-bg: var(--vscode-progressBar-background, #0ea5e9);
+  --color-progress-track: var(--vscode-editorWidget-background, rgba(255, 255, 255, 0.1));
+
+  /* Icon Colors (VS Code integrated) */
+  --color-icon-muted: var(--vscode-descriptionForeground, #9ca3af);
+  --color-icon-favorite: var(--vscode-symbolIcon-keywordForeground, #f59e0b);
+
+  /* Typography */
+  --font-family-vscode: var(
+    --vscode-font-family,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'Roboto',
+    sans-serif
+  );
+  --font-size-vscode: var(--vscode-font-size, 13px);
+  --font-weight-vscode: var(--vscode-font-weight, normal);
+
+  /* Spacing Scale (TailwindCSS v4 format) */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-10: 2.5rem;
+  --spacing-12: 3rem;
+
+  /* Border Radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+/* Base Styles - CRITICAL LAYOUT FIXES */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family-vscode);
+  font-size: var(--font-size-vscode);
+  font-weight: var(--font-weight-vscode);
+  background-color: var(--color-vscode-bg);
+  color: var(--color-vscode-fg);
+  overflow: hidden; /* Prevent body scroll */
+  height: 100%;
+  width: 100%;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* CRITICAL: Prevent root overflow */
+  position: relative;
+}
+
+/* CRITICAL LAYOUT FIXES */
+.chat-panel-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.chat-main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0; /* CRITICAL: Allow flex child to shrink */
+}
+
+.message-list-container {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0; /* CRITICAL: Allow flex child to shrink */
+  padding: 1rem;
+}
+
+.message-input-container {
+  flex-shrink: 0; /* Prevent input from shrinking */
+  border-top: 1px solid var(--color-vscode-border);
+  background-color: var(--color-vscode-bg);
+}
+
+/* VS Code Theme Adaptive Classes */
+.bg-vscode {
+  background-color: var(--color-vscode-bg);
+}
+
+.text-vscode {
+  color: var(--color-vscode-fg);
+}
+
+.border-vscode {
+  border-color: var(--color-vscode-border);
+}
+
+.bg-vscode-input {
+  background-color: var(--color-vscode-input-bg);
+  border-color: var(--color-vscode-input-border);
+  color: var(--color-vscode-input-fg);
+}
+
+.btn-vscode-primary {
+  background-color: var(--color-vscode-button-bg);
+  color: var(--color-vscode-button-fg);
+}
+
+.btn-vscode-primary:hover {
+  background-color: var(--color-vscode-button-hover);
+}
+
+.btn-vscode-secondary {
+  background-color: var(--color-vscode-button-secondary-bg);
+  color: var(--color-vscode-button-secondary-fg);
+}
+
+.btn-vscode-secondary:hover {
+  background-color: var(--color-vscode-button-secondary-hover);
+}
+
+.focus-vscode {
+  outline: 2px solid var(--color-vscode-focus);
+  outline-offset: 2px;
+}
+
+/* Kenikool Forge Brand Classes */
+.bg-kf-primary {
+  background-color: var(--color-kf-primary);
+}
+
+.bg-kf-primary:hover {
+  background-color: var(--color-kf-primary-hover);
+}
+
+.text-kf-primary {
+  color: var(--color-kf-primary);
+}
+
+/* Status Color Classes */
+.bg-status-success {
+  background-color: var(--color-status-success);
+}
+
+.bg-status-warning {
+  background-color: var(--color-status-warning);
+}
+
+.bg-status-error {
+  background-color: var(--color-status-error);
+}
+
+.bg-status-loading {
+  background-color: var(--color-status-loading);
+}
+
+.bg-status-offline {
+  background-color: var(--color-status-offline);
+}
+
+.text-status-success {
+  color: var(--color-status-success);
+}
+
+.text-status-warning {
+  color: var(--color-status-warning);
+}
+
+.text-status-error {
+  color: var(--color-status-error);
+}
+
+/* Capability Color Classes */
+.text-capability-code {
+  color: var(--color-capability-code);
+}
+
+.text-capability-reasoning {
+  color: var(--color-capability-reasoning);
+}
+
+.text-capability-analysis {
+  color: var(--color-capability-analysis);
+}
+
+.text-capability-debugging {
+  color: var(--color-capability-debugging);
+}
+
+.bg-capability-code {
+  background-color: var(--color-capability-code);
+}
+
+/* Badge Color Classes */
+.badge-advanced {
+  background-color: var(--color-badge-advanced-bg);
+  color: var(--color-badge-advanced-fg);
+}
+
+.badge-intermediate {
+  background-color: var(--color-badge-intermediate-bg);
+  color: var(--color-badge-intermediate-fg);
+}
+
+.badge-basic {
+  background-color: var(--color-badge-basic-bg);
+  color: var(--color-badge-basic-fg);
+}
+
+/* Icon Color Classes */
+.text-icon-muted {
+  color: var(--color-icon-muted);
+}
+
+.text-icon-favorite {
+  color: var(--color-icon-favorite);
+}
+
+.fill-icon-favorite {
+  fill: var(--color-icon-favorite);
+}
+
+/* Progress Bar Classes */
+.bg-progress {
+  background-color: var(--color-progress-bg);
+}
+
+.bg-progress-track {
+  background-color: var(--color-progress-track);
+}
+
+/* VS Code Hover States */
+.bg-vscode-hover {
+  background-color: var(--vscode-list-hoverBackground, rgba(255, 255, 255, 0.05));
+}
+
+.hover\:bg-vscode-hover:hover {
+  background-color: var(--vscode-list-hoverBackground, rgba(255, 255, 255, 0.05));
+}
+
+/* Markdown Content Styles - IMPROVED RENDERING */
+.markdown-content {
+  line-height: 1.6;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4,
+.markdown-content h5,
+.markdown-content h6 {
+  color: var(--color-vscode-fg);
+  font-weight: 600;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+
+.markdown-content h1:first-child,
+.markdown-content h2:first-child,
+.markdown-content h3:first-child {
+  margin-top: 0;
+}
+
+.markdown-content p {
+  margin: 0.5rem 0;
+  color: var(--color-vscode-fg);
+}
+
+.markdown-content p:first-child {
+  margin-top: 0;
+}
+
+.markdown-content p:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+  margin: 0.5rem 0;
+  padding-left: 1.5rem;
+  color: var(--color-vscode-fg);
+}
+
+.markdown-content li {
+  margin: 0.25rem 0;
+}
+
+.markdown-content strong {
+  font-weight: 600;
+  color: var(--color-vscode-fg);
+}
+
+.markdown-content em {
+  font-style: italic;
+  color: var(--color-vscode-fg);
+}
+
+.markdown-content code {
+  font-family: var(--vscode-editor-font-family, 'Consolas', 'Monaco', 'Courier New', monospace);
+  font-size: 0.9em;
+  background-color: var(--vscode-textCodeBlock-background, #2d2d30);
+  color: var(--color-vscode-fg);
+  padding: 0.125rem 0.25rem;
+  border-radius: 0.25rem;
+}
+
+.markdown-content pre {
+  background-color: var(--vscode-textCodeBlock-background, #2d2d30);
+  border: 1px solid var(--color-vscode-border);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  overflow-x: auto;
+  margin: 0.5rem 0;
+}
+
+.markdown-content pre code {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+.markdown-content blockquote {
+  border-left: 4px solid var(--color-kf-primary);
+  padding-left: 1rem;
+  margin: 1rem 0;
+  font-style: italic;
+  color: var(--color-vscode-fg);
+  opacity: 0.8;
+}
+
+.markdown-content a {
+  color: var(--color-kf-primary);
+  text-decoration: none;
+}
+
+.markdown-content a:hover {
+  text-decoration: underline;
+}
+
+.markdown-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+}
+
+.markdown-content th,
+.markdown-content td {
+  border: 1px solid var(--color-vscode-border);
+  padding: 0.5rem;
+  text-align: left;
+  color: var(--color-vscode-fg);
+}
+
+.markdown-content th {
+  background-color: var(--vscode-textCodeBlock-background, #2d2d30);
+  font-weight: 600;
+}
+
+.markdown-content hr {
+  border: none;
+  border-top: 1px solid var(--color-vscode-border);
+  margin: 1.5rem 0;
+}
+
+/* Loading Animation */
+.loading-spinner {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--color-kf-primary);
+  border-top: 2px solid transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Fade In Animation */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Slide In From Top Animation */
+@keyframes slide-in-from-top {
+  from {
+    transform: translateY(-0.5rem);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Animation Classes */
+.animate-in {
+  animation-duration: 150ms;
+  animation-timing-function: ease-out;
+  animation-fill-mode: both;
+}
+
+.fade-in {
+  animation-name: fade-in;
+}
+
+.slide-in-from-top-1 {
+  animation-name: slide-in-from-top;
+  animation-duration: 150ms;
+}
+
+.slide-in-from-top-2 {
+  animation-name: slide-in-from-top;
+  animation-duration: 200ms;
+}
+
+.duration-150 {
+  animation-duration: 150ms;
+}
+
+.duration-200 {
+  animation-duration: 200ms;
+}
+
+/* Line Clamp Utilities */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Scrollbar Styling for VS Code Theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--vscode-scrollbarSlider-background, transparent);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--vscode-scrollbarSlider-background, rgba(255, 255, 255, 0.2));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--vscode-scrollbarSlider-hoverBackground, rgba(255, 255, 255, 0.3));
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--vscode-scrollbarSlider-background, rgba(255, 255, 255, 0.2)) transparent;
+}

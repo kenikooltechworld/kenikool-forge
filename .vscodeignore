@@ -1,0 +1,62 @@
+# VS Code extension ignore file
+# Files and folders to exclude from the extension package
+
+# Source files
+src/**
+tsconfig*.json
+vite.config.ts
+
+# Development files
+.eslintrc.json
+.prettierrc
+*.log
+.env*
+
+# Node modules and dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build artifacts (keep only dist/)
+# dist/ is included for the built extension
+
+# Git and version control
+.git/
+.gitignore
+.gitattributes
+
+# IDE and editor files
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Test files
+**/*.test.*
+**/*.spec.*
+test/
+tests/
+coverage/
+
+# Documentation (not needed in package)
+README.md
+CHANGELOG.md
+docs/
+
+# Spec files (development only)
+.kiro/
+
+# Other development files
+.editorconfig
+.nvmrc
+.node-version
