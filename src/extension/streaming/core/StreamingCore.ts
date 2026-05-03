@@ -133,12 +133,9 @@ export class StreamingCore {
               type: MESSAGE_TYPES.STREAM_CHUNK,
               payload: chunk,
             });
+            assistantResponse += cleanContent;
           }
         }
-      }
-
-      if (chunk.delta.content) {
-        assistantResponse += chunk.delta.content;
       }
 
       if (chunk.delta.toolCalls) {
@@ -235,13 +232,20 @@ ${toolCallSummary}
 
 The tool results are in the conversation history above. You can see them in the "tool" role messages.
 
+CRITICAL - READ THIS CAREFULLY:
+*** Finding a file path is NOT the same as reading file contents ***
+- If you did fileSearch and got a path, you MUST call readFile to show contents
+- Users asking "what's in this file?" need the CONTENTS, not the path location
+- Only stop calling tools when you have ACTUAL INFORMATION the user needs
+
 IMPORTANT INSTRUCTIONS - READ CAREFULLY:
 1. READ the tool results carefully - they contain the information you need
-2. If the tool results answer the user's question, STOP calling tools and answer the user NOW
-3. DO NOT call tools "just to be thorough" - every tool call costs the user money
-4. DO NOT call the same tools again with the same parameters - you already have the results
-5. ONLY call additional tools if the results show you're missing critical information
-6. Remember: You have the FULL conversation history including all previous tool calls and results
+2. If you only found file LOCATIONS (from fileSearch), continue with readFile to get CONTENTS
+3. If tool results answer the user's actual question (contents, search results, etc), STOP calling tools and answer NOW
+4. DO NOT call tools "just to be thorough" - every tool call costs the user money
+5. DO NOT call the same tools again with the same parameters - you already have the results
+6. ONLY call additional tools if the results show you're missing critical information to answer the user
+7. Remember: You have the FULL conversation history including all previous tool calls and results
 
 COST AWARENESS:
 - Every tool call costs the user credits
@@ -388,6 +392,10 @@ Now, based on the tool results above, provide a helpful response to the user. If
       }
     } catch (error) {
       console.error('[StreamingCore] Follow-up call failed:', error);
+      // Don't throw - return what we have so far
+      console.log(
+        `[StreamingCore] [WARNING] Returning partial follow-up: ${followUpResponse.length} chars, ${newToolCalls.length} tool calls`
+      );
     }
 
     yield { response: followUpResponse, toolCalls: newToolCalls };

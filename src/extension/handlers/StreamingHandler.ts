@@ -184,18 +184,24 @@ export class StreamingHandler {
         if (!this._contextManager.canContinueWork()) {
           console.log('[StreamingHandler] 🛑 Cannot execute tools - work budget threshold reached');
         } else {
-          const executionResult = await this._executionManager.executeToolCalls(
-            toolCalls,
-            assistantResponse,
-            thinking,
-            request,
-            toolDefinitions,
-            tabId,
-            allToolCalls
-          );
+          try {
+            const executionResult = await this._executionManager.executeToolCalls(
+              toolCalls,
+              assistantResponse,
+              thinking,
+              request,
+              toolDefinitions,
+              tabId,
+              allToolCalls
+            );
 
-          assistantResponse = executionResult.assistantResponse;
-          currentMessageId = executionResult.currentMessageId;
+            assistantResponse = executionResult.assistantResponse;
+            currentMessageId = executionResult.currentMessageId;
+          } catch (error) {
+            console.error('[StreamingHandler] Tool execution crash:', error);
+            assistantResponse =
+              'I was unable to complete the tool execution step due to an internal error. Please try again or ask a simpler follow-up question.';
+          }
         }
       }
 
@@ -208,6 +214,17 @@ export class StreamingHandler {
         tabId,
         startTime
       );
+    } catch (error) {
+      console.error('[StreamingHandler] Streaming session failed:', error);
+      await this._webviewMessenger.sendActivityUpdate({
+        id: this._streamingCore.getCurrentStreamId() || 'unknown',
+        type: 'system',
+        title: 'Streaming Error',
+        description: 'An unexpected error occurred during the AI response stream.',
+        status: 'error',
+        timestamp: new Date(),
+      });
+      throw error;
     } finally {
       await this._finalizer.ensureThinkingCleared();
     }

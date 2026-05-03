@@ -25,10 +25,14 @@ export class WebviewMessenger {
       message: isThinking && stage ? ToolAnnouncementGenerator.generateThinkingStatus(stage) : '',
     };
 
-    await this._webviewViewProvider.postMessage({
+    const success = await this._webviewViewProvider.postMessage({
       type: MESSAGE_TYPES.THINKING_STATUS,
       payload: thinkingStatus,
     });
+
+    if (!success) {
+      console.warn('[WebviewMessenger] Failed to post thinking status to webview');
+    }
   }
 
   /**
@@ -36,10 +40,14 @@ export class WebviewMessenger {
    * Used for the "Activity Bar" in the chat (e.g., "Reading file...")
    */
   public async sendActivityUpdate(activity: any): Promise<void> {
-    await this._webviewViewProvider.postMessage({
+    const success = await this._webviewViewProvider.postMessage({
       type: MESSAGE_TYPES.ACTIVITY_UPDATE,
       payload: activity,
     });
+
+    if (!success) {
+      console.warn('[WebviewMessenger] Failed to post activity update to webview', activity);
+    }
   }
 
   /**
@@ -65,7 +73,7 @@ export class WebviewMessenger {
     tokenUsage: any,
     isTruncated: boolean
   ): Promise<void> {
-    await this._webviewViewProvider.postMessage({
+    const success = await this._webviewViewProvider.postMessage({
       type: MESSAGE_TYPES.STREAM_COMPLETE,
       payload: {
         tabId,
@@ -73,6 +81,13 @@ export class WebviewMessenger {
         isTruncated,
       },
     });
+
+    if (!success) {
+      console.warn('[WebviewMessenger] Failed to post stream complete message to webview', {
+        tabId,
+        isTruncated,
+      });
+    }
   }
 
   /**

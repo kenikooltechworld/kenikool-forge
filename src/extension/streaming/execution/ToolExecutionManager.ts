@@ -84,17 +84,30 @@ export class ToolExecutionManager {
       console.log(`[ToolExecutionManager] 🔧 Executing tool calls inline...`);
       await this._webviewMessenger.sendThinkingStatus(true, 'executing');
 
-      const executionResult = await this._toolExecutor.executeToolCallsInline(
-        currentToolCalls,
-        tabId,
-        currentMessageId,
-        allToolCalls,
-        request,
-        (resultString: string) => {
-          // Track tool result tokens in context budget
-          this._contextManager.addTokens(resultString);
-        }
-      );
+      let executionResult: { hasErrors: boolean; errorSummary: string } = {
+        hasErrors: false,
+        errorSummary: '',
+      };
+
+      try {
+        executionResult = await this._toolExecutor.executeToolCallsInline(
+          currentToolCalls,
+          tabId,
+          currentMessageId,
+          allToolCalls,
+          request,
+          (resultString: string) => {
+            // Track tool result tokens in context budget
+            this._contextManager.addTokens(resultString);
+          }
+        );
+      } catch (error) {
+        console.error('[ToolExecutionManager] Tool execution failed:', error);
+        executionResult = {
+          hasErrors: true,
+          errorSummary: error instanceof Error ? error.message : 'Unknown tool execution error',
+        };
+      }
 
       console.log(
         `[ToolExecutionManager] [OK] Tool calls executed, total: ${allToolCalls.length}, hasErrors: ${executionResult.hasErrors}`
@@ -112,15 +125,31 @@ export class ToolExecutionManager {
       let newToolCalls: any[] = [];
 
       // Pass the current tool calls to follow-up so it knows what was just executed
-      for await (const result of this._streamingCore.streamFollowUp(
-        request,
-        executionResult.hasErrors,
-        executionResult.errorSummary,
-        toolDefinitions,
-        currentToolCalls
-      )) {
-        followUpResponse = result.response;
-        newToolCalls = result.toolCalls;
+      try {
+        for await (const result of this._streamingCore.streamFollowUp(
+          request,
+          executionResult.hasErrors,
+          executionResult.errorSummary,
+          toolDefinitions,
+          currentToolCalls
+        )) {
+          followUpResponse = result.response;
+          newToolCalls = result.toolCalls;
+        }
+      } catch (error) {
+        console.error('[ToolExecutionManager] Follow-up stream error:', error);
+        // Continue with what we have - the tool results are in the conversation
+        followUpResponse = '';
+        newToolCalls = [];
+      }
+
+      // Ensure we have some response content (tool results are in conversation anyway)
+      if (!followUpResponse) {
+        console.log(
+          `[ToolExecutionManager] [WARNING] Follow-up stream returned empty response. Tool results are available in conversation.`
+        );
+        followUpResponse =
+          "I've executed the tool and the results are now available in the conversation above.";
       }
 
       // Check if AI wants to make more tool calls (autonomous recovery)
@@ -156,9 +185,15 @@ export class ToolExecutionManager {
       } else {
         // No more tool calls, add final message and exit loop
         console.log(`[ToolExecutionManager] [OK] No more tool calls, completing response`);
+        // Ensure we have content to display
+        const finalResponse =
+          followUpResponse ||
+          (executionResult.hasErrors
+            ? 'I attempted to use tools to help with your request, but encountered errors. Please review the results above and try again.'
+            : 'I have completed the requested action. The results are available above.');
         currentResponse = this._streamingCore.updateFinalMessage(
           currentMessageId!,
-          followUpResponse,
+          finalResponse,
           executionResult.hasErrors,
           currentResponse
         );
