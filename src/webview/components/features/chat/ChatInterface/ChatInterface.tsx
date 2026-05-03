@@ -359,7 +359,7 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({ theme, onSendMessa
         clearTimeout(messageTimeout);
       }
     };
-  }, [activeTabId, messageTimeout]); // Remove streamingContent from dependencies
+  }, [activeTabId]); // Only depend on activeTabId - messageTimeout is managed internally
 
   const handleSendMessage = (): void => {
     console.log('handleSendMessage called, inputValue:', inputValue);

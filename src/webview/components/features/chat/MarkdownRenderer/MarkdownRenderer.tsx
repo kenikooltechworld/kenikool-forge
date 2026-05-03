@@ -4,7 +4,7 @@
  */
 
 import { marked } from 'marked';
-import { memo, useMemo } from 'react';
+import React, { memo, useMemo } from 'react';
 
 interface MarkdownRendererProps {
   content: string;
@@ -86,11 +86,6 @@ const iconExtension = {
       const iconName = iconFormatMatch[1];
       if (iconName in ICON_MAP) {
         const emoji = ICON_MAP[iconName];
-        console.log('[MarkdownRenderer] Icon matched (icon: format):', {
-          iconName,
-          emoji,
-          raw: iconFormatMatch[0],
-        });
         return {
           type: 'icon',
           raw: iconFormatMatch[0],
@@ -106,11 +101,6 @@ const iconExtension = {
       const iconName = simpleFormatMatch[1];
       if (iconName in ICON_MAP) {
         const emoji = ICON_MAP[iconName];
-        console.log('[MarkdownRenderer] Icon matched (simple format):', {
-          iconName,
-          emoji,
-          raw: simpleFormatMatch[0],
-        });
         return {
           type: 'icon',
           raw: simpleFormatMatch[0],
@@ -125,10 +115,6 @@ const iconExtension = {
   },
   renderer(token: any) {
     // Render the emoji directly - this is what gets inserted into the HTML
-    console.log('[MarkdownRenderer] Rendering icon token:', {
-      iconName: token.iconName,
-      emoji: token.emoji,
-    });
     return token.emoji;
   },
 };
@@ -157,40 +143,48 @@ export const MarkdownRenderer = memo(function MarkdownRenderer({
   content,
   className = '',
 }: MarkdownRendererProps) {
-  // Initialize marked with icon extension on first render
-  useMemo(() => {
+  // Initialize marked with icon extension on first render (only once)
+  React.useEffect(() => {
     initializeMarked();
   }, []);
 
-  // DEBUG: Log markdown content and rendering
-  console.log('[MarkdownRenderer] Rendering content:', {
-    contentLength: content.length,
-    contentPreview: content.substring(0, 200),
-    className,
-    hasContent: !!content,
-    isMarkdown:
-      content.includes('#') ||
-      content.includes('*') ||
-      content.includes('`') ||
-      content.includes('|'),
-  });
+  // DEBUG: Log markdown content and rendering (development only)
+  if (process.env.NODE_ENV === 'development') {
+    console.log('[MarkdownRenderer] Rendering content:', {
+      contentLength: content.length,
+      contentPreview: content.substring(0, 200),
+      className,
+      hasContent: !!content,
+      isMarkdown:
+        content.includes('#') ||
+        content.includes('*') ||
+        content.includes('`') ||
+        content.includes('|'),
+    });
+  }
 
   // Early return for empty content
   if (!content || content.trim() === '') {
-    console.log('[MarkdownRenderer] Empty content, returning null');
+    if (process.env.NODE_ENV === 'development') {
+      console.log('[MarkdownRenderer] Empty content, returning null');
+    }
     return null;
   }
 
   // Process markdown to HTML using marked with custom icon extension
   const processedHtml = useMemo(() => {
     try {
-      console.log('[MarkdownRenderer] Processing markdown with marked (icon extension enabled)');
+      if (process.env.NODE_ENV === 'development') {
+        console.log('[MarkdownRenderer] Processing markdown with marked (icon extension enabled)');
+      }
 
       // Parse markdown with custom icon extension
       // Icons are handled by the tokenizer/renderer, not as text replacement
       const html = marked(content) as string;
 
-      console.log('[MarkdownRenderer] Processed HTML:', html.substring(0, 200));
+      if (process.env.NODE_ENV === 'development') {
+        console.log('[MarkdownRenderer] Processed HTML:', html.substring(0, 200));
+      }
       return html;
     } catch (error) {
       console.error('[MarkdownRenderer] marked failed:', error);

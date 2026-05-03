@@ -74,12 +74,8 @@ export class StreamingFinalizer {
       this._tokenTracker.shouldTruncate()
     );
 
-    // Send updated tabs to webview
-    console.log(`[StreamingFinalizer] 📤 Sending updated tabs to webview`);
-    const tabs = this._tabSystem.getTabs();
-    const activeTabId = this._tabSystem.getActiveTabId();
-    await this._webviewMessenger.sendTabsUpdate(tabs, activeTabId || '');
-
+    // NOTE: TabSystem callback will automatically send tabsUpdate
+    // No need to send it explicitly here to avoid duplicate messages
     console.log(`[StreamingFinalizer] [OK] Stream handler completed successfully`);
   }
 
